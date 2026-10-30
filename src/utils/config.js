@@ -1,6 +1,6 @@
-import { readFileSync, writeFileSync, existsSync } from 'fs';
-import { join } from 'path';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { homedir } from 'os';
+import { join } from 'path';
 
 const CONFIG_PATH = join(homedir(), '.ezgitrc');
 const MAX_HISTORY = 20;
