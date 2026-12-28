@@ -1,207 +1,159 @@
 <div align="center">
 
-```
+```text
 ███████╗███████╗ ██████╗ ██╗████████╗
 ██╔════╝╚══███╔╝██╔════╝ ██║╚══██╔══╝
-█████╗    ███╔╝ ██║  ███╗██║   ██║   
-██╔══╝   ███╔╝  ██║   ██║██║   ██║   
-███████╗███████╗╚██████╔╝██║   ██║   
+█████╗    ███╔╝ ██║  ███╗██║   ██║
+██╔══╝   ███╔╝  ██║   ██║██║   ██║
+███████╗███████╗╚██████╔╝██║   ██║
 ╚══════╝╚══════╝ ╚═════╝ ╚═╝   ╚═╝
 ```
 
-# ezgit
+# EZGIT
 
-**Interface de linha de comando para automação e padronização de fluxos de trabalho no Git e GitHub**
+**CLI interativa em Node.js para padronizar e acelerar fluxos Git e GitHub no terminal**
+
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Version](https://img.shields.io/badge/Versão-2.0.0-0EA5E9?style=flat-square)](#início-rápido)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?style=flat-square)](https://www.conventionalcommits.org/)
+[![License](https://img.shields.io/badge/License-MIT-2EA043?style=flat-square)](#licença)
 
 </div>
 
 ---
 
+## Sumário
+
+- [Visão Geral](#visão-geral)
+- [Pré-requisitos](#pré-requisitos)
+- [Instalação](#instalação)
+- [Guia de Comandos](#guia-de-comandos)
+- [Conventional Commits](#conventional-commits)
+- [Estrutura do Projeto](#estrutura-do-projeto)
+- [Resolução de Problemas](#resolução-de-problemas)
+- [Roadmap](#roadmap)
+- [Licença](#licença)
+
+---
+
 ## Visão Geral
 
-O **ezgit** é uma ferramenta CLI voltada para otimizar, padronizar e automatizar rotinas do Git e integrações com o GitHub em ambientes de desenvolvimento. Por meio de menus guiados, a ferramenta reduz erros operacionais e garante conformidade com convenções do mercado.
+O **EZGIT** simplifica o dia a dia com Git e GitHub por meio de menus guiados no terminal (`@clack/prompts`), reduzindo erros operacionais e garantindo histórico limpo e padronizado.
 
-### Recursos Principais
+### Principais Recursos
 
-* **Padronização de Commits:** Implementação nativa da especificação Conventional Commits (com escopo e tipo).
-* **Fluxo Interativo de Push:** Validação de repositório, inspeção de *diff*, suporte a *pull rebase* e confirmação antes do envio.
-* **Integração com GitHub API:** Criação de repositórios, abertura de Pull Requests e consulta de *issues* diretamente pelo terminal.
-* **Gerenciamento de Branches e Histórico:** Operações de criação, remoção, troca e visualização avançada de logs coloridos.
-* **Reversão Segura:** Desfaz alterações via `undo` com suporte aos modos Soft, Mixed e Hard.
-* **Histórico de Mensagens:** Persistência de mensagens recentes para reutilização no terminal.
+- **Conventional Commits nativo:** seleção guiada de tipo, escopo opcional e reutilização do histórico recente de mensagens.
+- **Fluxo seguro de Push:** valida o repositório, exibe `git status` e `git diff --stat`, oferece `git pull --rebase` e pede confirmação antes do envio.
+- **Integração com a API do GitHub:** consulta perfil/repositórios, cria repositórios remotos associando `origin`, abre Pull Requests (inclusive *drafts*) e lista issues.
+- **Gestão completa de Branches e Logs:** lista, cria, alterna, renomeia e remove branches, além de exibir histórico colorido por tipo de commit.
+- **Reversão assistida (`undo`):** desfaz o último commit nos modos **Soft**, **Mixed** ou **Hard** (com confirmação extra).
+
+---
 
 ## Pré-requisitos
 
-| Requisito | Versão Mínima | Comando de Verificação |
+| Requisito | Versão Mínima | Verificação |
 | --- | --- | --- |
 | **Node.js** | `>= 18.0.0` | `node --version` |
 | **npm** | `>= 8.0.0` | `npm --version` |
-| **Git** | Qualquer versão ativa | `git --version` |
+| **Git** | Qualquer versão ativa no `PATH` | `git --version` |
 
-*Observação para usuários Windows:* Certifique-se de que o executável do Git esteja incluído nas variáveis de ambiente (`PATH`).
+---
 
 ## Instalação
 
-1. Clone o repositório localmente:
-
-   ```bash
-   git clone https://github.com/seu-usuario/ezgit.git
-   cd ezgit
-   ```
-
-2. Instale as dependências:
-
-   ```bash
-   npm install
-   ```
-
-3. Vincule o executável globalmente no ambiente Node.js:
-
-   ```bash
-   npm link
-   ```
-
-## Guia de Uso
-
-### Comando Principal
-
-Para iniciar o fluxo guiado de commit e envio de alterações:
-
 ```bash
-ezgit
+# 1. Clone o repositório
+git clone https://github.com/davidribeiro-ti/EZGIT.git
+cd EZGIT
+
+# 2. Instale as dependências
+npm install
+
+# 3. Vincule o comando globalmente
+npm link
 ```
 
-**Etapas do processo:**
+---
 
-1. Validação de repositório Git local (oferece inicialização se necessário).
-2. Verificação do estado dos arquivos (`git status`).
-3. Seleção de branch ativa.
-4. Exibição do resumo de alterações (`git diff --stat`).
-5. Opção de sincronização prévia (`git pull --rebase`).
-6. Definir tipo e escopo da alteração conforme a convenção.
-7. Entrada de mensagem com opção de reaproveitamento do histórico.
-8. Confirmação e execução sequencial (`git add`, `git commit`, `git push`).
+## Guia de Comandos
 
-### Comandos Auxiliares
+| Comando | Descrição |
+| --- | --- |
+| `ezgit` | Inicia o fluxo guiado completo (`status` → `diff --stat` → `pull --rebase` opcional → Conventional Commit → `push`). |
+| `ezgit log` | Exibe o histórico recente categorizado por tipo de commit, autor, data e referências. |
+| `ezgit branch` | Menu interativo para listar, criar, alternar, renomear e excluir branches. |
+| `ezgit undo` | Reverte o último commit nos modos **Soft** (mantém staged), **Mixed** (mantém no working tree) ou **Hard** (descarta com confirmação). |
+| `ezgit github` / `ezgit gh` | Integração com a API do GitHub via PAT (`~/.ezgitrc`): repositórios, criação de remoto, Pull Requests e issues. |
 
-#### Visualização de Logs
+---
 
-Exibe o histórico recente categorizado por tipo de commit, autor, data e referências.
+## Conventional Commits
 
-```bash
-ezgit log
-```
-
-#### Gerenciamento de Branches
-
-Acessa o menu de gerenciamento (listar, criar, alternar, renomear e excluir).
-
-```bash
-ezgit branch
-```
-
-#### Reversão de Commits
-
-Desfaz o último commit executado.
-
-```bash
-ezgit undo
-```
-
-* **Soft:** Mantém as alterações no diretório de *stage*.
-* **Mixed:** Mantém as alterações no diretório de trabalho (*working directory*).
-* **Hard:** Remove permanentemente as alterações (requer confirmação adicional).
-
-#### Integração com GitHub
-
-Acessa as funcionalidades conectadas à API do GitHub.
-
-```bash
-ezgit github
-# ou
-ezgit gh
-```
-
-**Opções disponíveis:**
-
-* Autenticação via Personal Access Token (armazenado em `~/.ezgitrc`).
-* Consulta de perfil e repositórios.
-* Criação de novos repositórios remotos com associação automática da origin.
-* Abertura de Pull Requests (incluindo suporte a rascunhos / *drafts*).
-* Consulta de *issues* em aberto.
-
-## Padrão de Commits (Conventional Commits)
-
-O projeto adota a convenção [Conventional Commits](https://www.conventionalcommits.org/):
+O EZGIT segue a especificação [Conventional Commits](https://www.conventionalcommits.org/):
 
 | Tipo | Finalidade |
 | --- | --- |
-| `feat` | Adição de nova funcionalidade |
-| `fix` | Correção de problemas/bugs |
+| `feat` | Nova funcionalidade |
+| `fix` | Correção de bug |
 | `docs` | Alterações em documentação |
-| `refactor` | Mudança de código sem alteração de comportamento |
-| `style` | Formatação de código e espaçamentos |
-| `test` | Criação ou ajuste de suítes de teste |
-| `chore` | Tarefas de manutenção, dependências e configurações |
+| `refactor` | Refatoração sem mudança de comportamento |
+| `style` | Formatação e espaçamento |
+| `test` | Adição ou ajuste de testes |
+| `chore` | Manutenção, dependências e configurações |
 | `perf` | Melhorias de desempenho |
-| `ci` | Alterações em scripts e arquivos de integração contínua |
-
-**Exemplo de estrutura:**
+| `ci` | Integração contínua e pipelines |
 
 ```text
 feat(auth): adiciona suporte a autenticação OAuth2
 fix(api): corrige tratamento de exceções na rota de login
 ```
 
-## Estrutura do Diretório
+---
+
+## Estrutura do Projeto
 
 ```text
-ezgit/
-├── index.js                  # Ponto de entrada e roteamento de comandos
-├── package.json              # Mapeamento de dependências e scripts
-├── README.md                 # Documentação técnica do projeto
+EZGIT/
+├── index.js                  # Ponto de entrada e roteamento da CLI
+├── package.json              # Metadados, binário global e dependências
+├── README.md
 └── src/
-    ├── commands/             # Implementação das rotas da CLI
-    │   ├── push.js           # Fluxo de commit e push
-    │   ├── log.js            # Visualizador de log
-    │   ├── branch.js         # Operações de branch
-    │   ├── undo.js           # Reversão de commits
-    │   └── github.js         # Cliente para a API do GitHub
-    └── utils/                # Módulos utilitários
-        ├── style.js          # Estilização visual no terminal
-        ├── git.js            # Wrapper de comandos de sistema do Git
-        └── config.js         # Gerenciamento do arquivo de configuração (~/.ezgitrc)
+    ├── commands/
+    │   ├── push.js           # Fluxo guiado de stage, commit e push
+    │   ├── log.js            # Visualizador colorido de histórico
+    │   ├── branch.js         # Gerenciamento de branches
+    │   ├── undo.js           # Reversão segura de commits
+    │   └── github.js         # Integração com a API do GitHub
+    └── utils/
+        ├── style.js          # Componentes visuais no terminal
+        ├── git.js            # Wrapper de comandos Git via execa
+        └── config.js         # Persistência local (~/.ezgitrc)
 ```
+
+---
 
 ## Resolução de Problemas
 
-### Git não reconhecido no terminal Windows
+- **Git não reconhecido no Windows:** confirme que o diretório `bin` do Git está no `PATH` do sistema e reinicie o terminal.
+- **Rejeição no `push`:** sincronize commits remotos antes de enviar com `git pull origin <branch> --rebase`.
+- **Sem remoto `origin`:** configure manualmente com `git remote add origin <url>` ou crie o repositório direto por `ezgit gh`.
 
-Verifique se a instalação do Git adicionou os executáveis ao `PATH` do sistema. Reinstale utilizando o instalador oficial e marque a opção para disponibilizar o Git via linha de comando.
+---
 
-### Rejeição no envio do repositório remoto (`push`)
+## Roadmap
 
-Ocorre quando há *commits* no servidor remoto não presentes localmente. Execute a sincronização manual:
+- [x] Fluxo guiado de commit e push com validações
+- [x] Suporte completo a Conventional Commits
+- [x] Integração com a API do GitHub
+- [x] Reversão segura de commits (`soft` / `mixed` / `hard`)
+- [ ] Gerenciamento interativo de `git stash`
+- [ ] Versionamento automatizado com `git tag`
+- [ ] Alerta de arquivos sensíveis antes do commit
+- [ ] Modo de simulação (`--dry-run`)
 
-```bash
-git pull origin <nome-da-branch> --rebase
-```
+---
 
-### Ausência de repositório remoto (`origin`)
+## Licença
 
-Adicione o destino manualmente ou utilize a opção de criação de repositórios da CLI:
-
-```bash
-git remote add origin https://github.com/usuario/repositorio.git
-```
-
-## Planejamento de Desenvolvimento (Roadmap)
-
-- [x] Interface de commit e push com validações.
-- [x] Suporte a Conventional Commits.
-- [x] Integração completa com API do GitHub.
-- [x] Sistema de reversão de commits com segurança.
-- [ ] Suporte a gerenciamento de `git stash`.
-- [ ] Automação do versionamento através de `git tag`.
-- [ ] Validação de arquivos sensíveis no `.gitignore` antes do commit.
-- [ ] Flag de execução simular (`--dry-run`).
+Distribuído sob a licença **MIT**.
